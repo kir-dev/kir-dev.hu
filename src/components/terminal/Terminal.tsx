@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { environment } from '~/utils/environment'
 import { LogoNoText } from '../svg-components/LogoNoText'
 import { Line } from './helpers/Line'
@@ -12,7 +12,7 @@ const getTypingDuration = () => 80 + 80 * (Math.random() - 0.5)
 
 export const Terminal: React.FC = () => {
   const [lineCount, setLineCount] = useState(0)
-  const [opacity, setOpacity] = useState(0)
+  const opacity = lineCount >= 3 ? 0.2 : 0
   const t = useTranslations('Index')
 
   const rand = useMemo(
@@ -22,12 +22,6 @@ export const Terminal: React.FC = () => {
     }),
     [],
   )
-
-  useEffect(() => {
-    if (lineCount >= 3) {
-      setOpacity(0.2)
-    }
-  }, [lineCount])
 
   const showLine = (text: string, name?: string) => {
     const frames: React.ReactElement[] = [

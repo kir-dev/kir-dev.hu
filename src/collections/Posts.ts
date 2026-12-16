@@ -4,7 +4,7 @@ import slugify from 'slugify'
 export const Posts: CollectionConfig = {
   slug: 'posts',
   access: {
-    read: () => true,
+    read: ({ req: { user } }) => Boolean(user),
   },
   admin: {
     useAsTitle: 'title',

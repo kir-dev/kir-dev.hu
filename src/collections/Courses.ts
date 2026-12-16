@@ -3,7 +3,7 @@ import type { CollectionConfig } from 'payload'
 export const Courses: CollectionConfig = {
   slug: 'courses',
   access: {
-    read: () => true,
+    read: ({ req: { user } }) => Boolean(user),
   },
   admin: {
     useAsTitle: 'title',

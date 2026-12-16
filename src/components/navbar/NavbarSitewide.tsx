@@ -10,31 +10,35 @@ import {
 } from '@heroicons/react/24/solid'
 import { useLocale, useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
-import React, { FC, useEffect, useRef, useState } from 'react'
+import React, { FC, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, usePathname, useRouter } from '~/i18n/navigation'
 import { allRoutes } from '~/utils/routes'
 import { LogoAnimated } from '../svg-components/LogoAnimated'
+
+const emptySubscribe = () => () => {}
 
 export const NavbarSitewide: FC = () => {
   const routes = allRoutes
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
-  const [mounted, setMounted] = useState(false)
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  )
   const dropdownRef = useRef<HTMLDivElement>(null)
   const pathname = usePathname()
+  const [prevPathname, setPrevPathname] = useState(pathname)
   const router = useRouter()
   const locale = useLocale()
   const { setTheme, resolvedTheme } = useTheme()
   const t = useTranslations('common.navbar')
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname)
     setIsMenuOpen(false)
     setOpenDropdown(null)
-  }, [pathname])
+  }
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

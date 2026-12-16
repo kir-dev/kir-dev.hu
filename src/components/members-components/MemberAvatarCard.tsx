@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import Image from 'next/image'
-import { FC, ReactEventHandler, useEffect, useState } from 'react'
+import { FC, ReactEventHandler, useState, useSyncExternalStore } from 'react'
 import { getMediaUrl } from '~/lib/media'
 import type { Member } from '~/payload-types'
 import { getAdaptiveImageUrl } from '~/utils/adaptive-member-image'
@@ -12,25 +12,29 @@ type Props = {
   member: Member
 }
 
+const emptySubscribe = () => () => {}
+
 export const MemberAvatarCard: FC<Props> = ({ member }) => {
   const defaultAvatarUrl =
     getMediaUrl(member.darkImage) ?? getMediaUrl(member.mainImage) ?? ''
-  const [avatarUrl, setAvatarUrl] = useState<string | undefined>(
-    defaultAvatarUrl,
-  )
-  const [showAvatar, setShowAvatar] = useState(false)
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState<string | undefined>()
   const [overlayShown, setOverlayShown] = useState(false)
   const { resolvedTheme } = useTheme()
   const t = useTranslations('Members')
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  )
+
+  const avatarUrl = mounted
+    ? getAdaptiveImageUrl(member, overlayShown, resolvedTheme)
+    : defaultAvatarUrl
+  const showAvatar = Boolean(avatarUrl && failedAvatarUrl === avatarUrl)
 
   const onError: ReactEventHandler<HTMLImageElement> = () => {
-    setShowAvatar(true)
+    setFailedAvatarUrl(avatarUrl)
   }
-
-  useEffect(() => {
-    setShowAvatar(false)
-    setAvatarUrl(getAdaptiveImageUrl(member, overlayShown, resolvedTheme))
-  }, [member, overlayShown, resolvedTheme])
 
   return (
     <div
