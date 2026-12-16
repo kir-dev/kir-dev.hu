@@ -61,6 +61,10 @@ export default buildConfig({
     TechStacks,
   ],
   editor: blogLexicalEditor,
+  graphQL: {
+    disable: true,
+    disablePlaygroundInProduction: true,
+  },
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

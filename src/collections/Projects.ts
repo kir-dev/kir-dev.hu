@@ -5,7 +5,7 @@ import { projectStatusMapping } from '~/utils/project-status'
 export const Projects: CollectionConfig = {
   slug: 'projects',
   access: {
-    read: () => true,
+    read: ({ req: { user } }) => Boolean(user),
   },
   admin: {
     useAsTitle: 'title',

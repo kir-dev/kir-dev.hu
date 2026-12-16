@@ -4,7 +4,7 @@ import { memberRankMapping } from '~/utils/member-rank'
 export const Members: CollectionConfig = {
   slug: 'members',
   access: {
-    read: () => true,
+    read: ({ req: { user } }) => Boolean(user),
   },
   admin: {
     useAsTitle: 'fullName',

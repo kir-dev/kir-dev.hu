@@ -3,7 +3,7 @@ import type { CollectionConfig } from 'payload'
 export const SiteSections: CollectionConfig = {
   slug: 'site-sections',
   access: {
-    read: () => true,
+    read: ({ req: { user } }) => Boolean(user),
   },
   admin: {
     useAsTitle: 'key',

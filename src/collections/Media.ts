@@ -8,7 +8,11 @@ const dirname = path.dirname(filename)
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {
-    read: () => true,
+    read: ({ req }) => {
+      if (req.user) return true
+      if (!req.url) return false
+      return new URL(req.url).pathname.startsWith('/api/media/file/')
+    },
   },
   upload: {
     staticDir: path.resolve(dirname, '../../media'),

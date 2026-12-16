@@ -3,7 +3,7 @@ import type { CollectionConfig } from 'payload'
 export const TechStacks: CollectionConfig = {
   slug: 'tech-stacks',
   access: {
-    read: () => true,
+    read: ({ req: { user } }) => Boolean(user),
   },
   admin: {
     useAsTitle: 'key',
