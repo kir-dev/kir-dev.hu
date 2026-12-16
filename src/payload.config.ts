@@ -82,6 +82,7 @@ export default buildConfig({
   plugins: [
     s3Storage({
       enabled: useS3,
+      alwaysInsertFields: true,
       collections: {
         media: true,
       },
