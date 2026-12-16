@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useState, useSyncExternalStore } from 'react'
 import type { SiteSection } from '~/payload-types'
 import { RichText } from './RichText'
 import { Chip } from './ui/Chip'
@@ -9,24 +9,26 @@ interface Props {
   frontAlert?: SiteSection | null
 }
 
+const emptySubscribe = () => () => {}
+
 export const FrontAlertBanner: React.FC<Props> = ({ frontAlert }) => {
-  const [alertShown, setAlertShown] = useState(false)
   const alertVersion = frontAlert?.contentUpdatedAt ?? frontAlert?.updatedAt ?? ''
+  const [dismissedVersion, setDismissedVersion] = useState<string | null>(null)
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  )
 
-  useEffect(() => {
-    if (!frontAlert || frontAlert.isHidden) {
-      setAlertShown(false)
-      return
-    }
-    const ignored = localStorage.getItem('lastIgnoredAlertUpdatedAt')
-    setAlertShown(ignored !== alertVersion)
-  }, [frontAlert, alertVersion])
+  if (!mounted || !frontAlert || frontAlert.isHidden) return null
 
-  if (!alertShown || !frontAlert) return null
+  const ignored =
+    dismissedVersion ?? localStorage.getItem('lastIgnoredAlertUpdatedAt')
+  if (ignored === alertVersion) return null
 
   const closeAlert = () => {
     localStorage.setItem('lastIgnoredAlertUpdatedAt', alertVersion)
-    setAlertShown(false)
+    setDismissedVersion(alertVersion)
   }
 
   return (
