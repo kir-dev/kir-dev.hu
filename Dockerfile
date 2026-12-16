@@ -4,7 +4,7 @@
 # https://payloadcms.com/docs/production/deployment#docker
 # Migrations are applied at runtime by Payload via `prodMigrations`.
 
-FROM node:22-bookworm-slim AS base
+FROM node:24-bookworm-slim AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable
