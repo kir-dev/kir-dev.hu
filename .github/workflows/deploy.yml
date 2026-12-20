@@ -17,7 +17,6 @@ on:
       - postcss.config.mjs
       - public/**
       - src/**
-      - tailwind.config.ts
       - tsconfig.json
       - yarn.lock
 

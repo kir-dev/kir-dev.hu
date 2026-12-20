@@ -11,11 +11,33 @@ import { YoutubeSvg } from './svg-components/YoutubeSvg'
 import SchonherzLogo from './svg/Schönherz.svg'
 import VercelLogo from './svg/powered-by-vercel.svg'
 
+const currentYear = new Date().getFullYear()
+
 const socials = [
-  { key: 'g', label: 'GitHub', icon: GitHubSvg, href: environment.socials.githubOrgUrl },
-  { key: 'y', label: 'YouTube', icon: YoutubeSvg, href: environment.socials.youtubeUrl },
-  { key: 'i', label: 'Instagram', icon: InstagramSvg, href: environment.socials.instagramUrl },
-  { key: 'f', label: 'Facebook', icon: FacebookSvg, href: environment.socials.facebookUrl },
+  {
+    key: 'g',
+    label: 'GitHub',
+    icon: GitHubSvg,
+    href: environment.socials.githubOrgUrl,
+  },
+  {
+    key: 'y',
+    label: 'YouTube',
+    icon: YoutubeSvg,
+    href: environment.socials.youtubeUrl,
+  },
+  {
+    key: 'i',
+    label: 'Instagram',
+    icon: InstagramSvg,
+    href: environment.socials.instagramUrl,
+  },
+  {
+    key: 'f',
+    label: 'Facebook',
+    icon: FacebookSvg,
+    href: environment.socials.facebookUrl,
+  },
 ]
 
 const sponsors = [
@@ -111,7 +133,7 @@ export default function Footer() {
                   {t('contact')}
                 </IntlLink>
               </p>
-              <p>Kir-Dev &copy; {new Date().getFullYear()}</p>
+              <p>Kir-Dev &copy; {currentYear}</p>
             </div>
             <div className="block sm:hidden text-center">
               <p>
@@ -122,7 +144,7 @@ export default function Footer() {
                   {t('contact')}
                 </IntlLink>
               </p>
-              <p>Kir-Dev &copy; {new Date().getFullYear()}</p>
+              <p>Kir-Dev &copy; {currentYear}</p>
             </div>
           </div>
           <div className="flex flex-col items-center">

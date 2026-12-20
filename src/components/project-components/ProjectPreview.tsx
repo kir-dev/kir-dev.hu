@@ -59,7 +59,7 @@ export default function ProjectPreview({ project }: { project: Project }) {
         {project.githubRepos?.map((item) => (
           <div
             key={item.repo}
-            className="flex items-center gap-2 mt-2 text-foreground text-opacity-70 hover:text-opacity-100"
+            className="flex items-center gap-2 mt-2 text-foreground/70 hover:text-foreground"
           >
             <GitHubSvg className="w-4 h-4 fill-current" />
             <a

@@ -111,7 +111,7 @@ export default async function ProjectSlugPage({
               {project.githubRepos?.map((item) => (
                 <div
                   key={item.repo}
-                  className="flex items-center justify-end gap-2 mt-2 text-foreground text-opacity-70 hover:text-opacity-100"
+                  className="flex items-center justify-end gap-2 mt-2 text-foreground/70 hover:text-foreground"
                 >
                   <GitHubSvg className="w-4 h-4 fill-current" />
                   <a
@@ -127,7 +127,7 @@ export default async function ProjectSlugPage({
               {project.homePageUrls?.map((item) => (
                 <div
                   key={item.url}
-                  className="flex items-center justify-end gap-2 mt-2 text-foreground text-opacity-70 hover:text-opacity-100"
+                  className="flex items-center justify-end gap-2 mt-2 text-foreground/70 hover:text-foreground"
                 >
                   <LinkIcon className="w-4 h-4 fill-current" />
                   <a

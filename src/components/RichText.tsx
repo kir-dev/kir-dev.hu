@@ -25,10 +25,14 @@ function resolveHref(rawHref: string): {
   href: string
   isInternal: boolean
   explicitLocale?: 'hu' | 'en'
-} {
+} | null {
   const trimmed = rawHref.trim()
+  if (!trimmed) return null
   if (trimmed.startsWith('mailto:') || trimmed.startsWith('tel:')) {
-    return { href: trimmed.replace(/^mailto:\s+/, 'mailto:'), isInternal: false }
+    return {
+      href: trimmed.replace(/^mailto:\s+/, 'mailto:'),
+      isInternal: false,
+    }
   }
   const stripLocalePrefix = (p: string) => {
     const match = p.match(/^\/(hu|en)(\/.*|$)/)
@@ -41,7 +45,7 @@ function resolveHref(rawHref: string): {
     }
     return { href: p, isInternal: true }
   }
-  if (trimmed.startsWith('/')) {
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
     return stripLocalePrefix(trimmed)
   }
   if (trimmed.startsWith('#')) {
@@ -49,6 +53,9 @@ function resolveHref(rawHref: string): {
   }
   try {
     const url = new URL(trimmed)
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+      return null
+    }
     const canonicalHost = new URL(siteConfig.canonical).hostname
     if (
       url.hostname === canonicalHost ||
@@ -59,7 +66,7 @@ function resolveHref(rawHref: string): {
     }
     return { href: trimmed, isInternal: false }
   } catch {
-    return { href: trimmed, isInternal: false }
+    return null
   }
 }
 
@@ -69,7 +76,11 @@ function renderLink(
   variant: RichTextVariant,
   key: string,
 ) {
-  const { href, isInternal, explicitLocale } = resolveHref(hrefRaw)
+  const resolved = resolveHref(hrefRaw)
+  if (!resolved) {
+    return <React.Fragment key={key}>{children}</React.Fragment>
+  }
+  const { href, isInternal, explicitLocale } = resolved
   const className =
     variant === 'frontAlert'
       ? 'underline'
@@ -77,12 +88,7 @@ function renderLink(
 
   if (isInternal && !href.startsWith('#')) {
     return (
-      <Link
-        key={key}
-        href={href}
-        locale={explicitLocale}
-        className={className}
-      >
+      <Link key={key} href={href} locale={explicitLocale} className={className}>
         {children}
       </Link>
     )
@@ -197,9 +203,10 @@ function renderNodes(
       const wrapPostHeading = (inner: React.ReactNode) =>
         variant === 'post' && headingId ? (
           <>
-            <a
+            <span
               className="invisible relative top-[-5rem] block"
               id={headingId}
+              aria-hidden="true"
             />
             {inner}{' '}
             <a href={`#${headingId}`} aria-hidden="true" tabIndex={-1}>
@@ -255,7 +262,7 @@ function renderNodes(
       return (
         <blockquote
           key={key}
-          className="border-l-4 border-primary border-opacity-50 pl-4 py-1 my-2"
+          className="border-l-4 border-primary/50 pl-4 py-1 my-2"
         >
           {renderNodes(node.children, variant, key)}
         </blockquote>
@@ -310,12 +317,16 @@ function renderNodes(
       }
 
       if (blockType === 'actionButton') {
-        const href = String(fields.href ?? '')
+        const resolved = resolveHref(String(fields.href ?? ''))
         const text = String(fields.text ?? '')
-        if (!href) return null
+        if (!resolved) return null
         return (
           <div key={key}>
-            <ActionButton href={href} newTab={href.startsWith('http')}>
+            <ActionButton
+              href={resolved.href}
+              locale={resolved.explicitLocale}
+              newTab={!resolved.isInternal && resolved.href.startsWith('http')}
+            >
               {text}
             </ActionButton>
           </div>

@@ -193,7 +193,6 @@ const CarouselItem = React.forwardRef<
 CarouselItem.displayName = 'CarouselItem'
 
 const CarouselPrevious = () => {
-  const { orientation, scrollPrev, canScrollPrev } = useCarousel()
   return <span>PREV</span>
 }
 

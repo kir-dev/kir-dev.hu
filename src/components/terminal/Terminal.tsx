@@ -89,7 +89,7 @@ export const Terminal: React.FC = () => {
 
   return (
     <div className="text-xs sm:text-sm md:text-base lg:text-md h-64 sm:h-80 lg:h-96 w-full max-w-md sm:max-w-full sm:w-[28rem] md:w-[32rem] lg:w-[36rem]">
-      <div className='h-full border-1 rounded-lg border-foreground border-opacity-20 flex flex-col relative before:rounded-lg before:z-0 before:block before:absolute before:w-full before:h-full before:content-[""] before:bg-foreground before:opacity-5'>
+      <div className='h-full border-1 rounded-lg border-foreground/20 flex flex-col relative before:rounded-lg before:z-0 before:block before:absolute before:w-full before:h-full before:content-[""] before:bg-foreground before:opacity-5'>
         <div className="flex flex-row items-center z-10 rounded-t-lg">
           <div className="flex flex-row flex-1 ml-1 py-3">
             <a
