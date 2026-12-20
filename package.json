@@ -7,7 +7,7 @@
     "build": "payload generate:importmap && next build",
     "dev": "next dev",
     "format": "prettier --write . --ignore-path .gitignore",
-    "lint": "eslint .",
+    "lint": "oxlint",
     "migrate": "payload migrate --yes",
     "migrate:create": "payload migrate:create",
     "migrate:status": "payload migrate:status",
@@ -43,14 +43,13 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "16.5.3",
+    "oxlint": "^1.98.0",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "prettier-plugin-packagejson": "^3.1.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "resolutions": {
     "happy-dom": "^21.0.4"

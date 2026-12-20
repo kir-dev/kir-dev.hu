@@ -203,9 +203,10 @@ function renderNodes(
       const wrapPostHeading = (inner: React.ReactNode) =>
         variant === 'post' && headingId ? (
           <>
-            <a
+            <span
               className="invisible relative top-[-5rem] block"
               id={headingId}
+              aria-hidden="true"
             />
             {inner}{' '}
             <a href={`#${headingId}`} aria-hidden="true" tabIndex={-1}>

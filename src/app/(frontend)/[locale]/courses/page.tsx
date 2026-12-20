@@ -77,7 +77,11 @@ export default async function CoursesPage({
       <section>
         <Container useCustom>
           <div className="my-8 mt-24">
-            <a id="join" className="top-[-100px] block relative invisible" />
+            <span
+              id="join"
+              className="top-[-100px] block relative invisible"
+              aria-hidden="true"
+            />
             <h2 className="text-4xl font-extrabold leading-none tracking-tight mt-16">
               {t('sectionJoiningTitle')}
             </h2>

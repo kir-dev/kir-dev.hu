@@ -87,7 +87,12 @@ export class Keyframes extends Component<Props, State> {
       return null
     }
 
-    const { component = 'span', children, onEnd, ...rest } = this.props
+    const {
+      component = 'span',
+      children: _children,
+      onEnd: _onEnd,
+      ...rest
+    } = this.props
 
     return cloneElement(frame, { component, ...rest, ...frame.props })
   }

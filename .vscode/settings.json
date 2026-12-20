@@ -8,9 +8,7 @@
   "editor.codeActionsOnSave": {
     "source.organizeImports": "explicit",
     "source.formatDocument": "explicit",
-    "source.fixAll.eslint": "explicit"
+    "source.fixAll.oxc": "explicit"
   },
-  "i18n-ally.localesPaths": [
-    "messages"
-  ]
+  "i18n-ally.localesPaths": ["messages"]
 }
