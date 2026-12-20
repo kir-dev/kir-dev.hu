@@ -261,7 +261,7 @@ function renderNodes(
       return (
         <blockquote
           key={key}
-          className="border-l-4 border-primary border-opacity-50 pl-4 py-1 my-2"
+          className="border-l-4 border-primary/50 pl-4 py-1 my-2"
         >
           {renderNodes(node.children, variant, key)}
         </blockquote>

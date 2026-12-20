@@ -23,7 +23,6 @@
     "@payloadcms/richtext-lexical": "3.97.0",
     "@payloadcms/storage-s3": "3.97.0",
     "@payloadcms/translations": "3.97.0",
-    "@tailwindcss/typography": "^0.5.20",
     "clsx": "^2.1.1",
     "embla-carousel-auto-scroll": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
@@ -37,28 +36,27 @@
     "refractor": "^5.0.0",
     "sharp": "^0.35.6",
     "slugify": "^1.6.9",
-    "tailwind-merge": "^2.6.2"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@types/node": "^24.19.5",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.7.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "prettier-plugin-packagejson": "^3.1.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "tailwindcss": "^3.4.19",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
   "resolutions": {
-    "@tailwindcss/typography/postcss-selector-parser": "^6.1.6",
     "happy-dom": "^21.0.4"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=24.22.3"
   },
   "packageManager": "yarn@4.19.0"
 }

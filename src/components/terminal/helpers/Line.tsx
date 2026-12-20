@@ -20,7 +20,7 @@ export const Line: React.FC<Props> = ({
         <span className="text-primary-500">~$ </span>
       </span>
     )}
-    <span className="text-foreground text-opacity-50">{name ?? ''}</span>
+    <span className="text-foreground/50">{name ?? ''}</span>
     {text}
     {!noCaret && (
       <span className="inline-block w-2 mb-[-3px] border-b-3 border-solid border-primary-500" />

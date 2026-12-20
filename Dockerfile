@@ -4,21 +4,22 @@
 # https://payloadcms.com/docs/production/deployment#docker
 # Migrations are applied at runtime by Payload via `prodMigrations`.
 
-FROM node:24-bookworm-slim AS base
+FROM node:26-trixie-slim AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN corepack enable
 
-FROM base AS deps
+FROM base AS yarn-base
+RUN npm install -g corepack && corepack enable
+
+FROM yarn-base AS deps
 COPY package.json yarn.lock .yarnrc.yml ./
 COPY .yarn ./.yarn
 RUN yarn install --immutable
 
-FROM base AS builder
+FROM yarn-base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-ENV PAYLOAD_SECRET=build-time-placeholder
-RUN yarn build
+RUN PAYLOAD_SECRET=build-time-placeholder yarn build
 
 FROM base AS runner
 ENV NODE_ENV=production

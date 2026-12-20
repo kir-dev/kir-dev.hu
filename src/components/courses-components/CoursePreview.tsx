@@ -12,7 +12,7 @@ export default function CoursePreview({ course }: { course: Course }) {
         {course.lectures?.map((lecture, idx) => (
           <div
             key={lecture.id ?? `${lecture.dateTimeInterval}-${idx}`}
-            className="border-b border-foreground border-opacity-20"
+            className="border-b border-foreground/20"
           >
             {lecture.description && (
               <div className="flex items-center gap-2 pt-2">
@@ -55,7 +55,7 @@ export default function CoursePreview({ course }: { course: Course }) {
           </div>
         ))}
       </header>
-      <footer className="text-foreground text-opacity-70 mt-6">
+      <footer className="text-foreground/70 mt-6">
         {course.lecturers?.map((lecturer, idx) => (
           <div
             key={lecturer.id ?? `${lecturer.name}-${idx}`}
