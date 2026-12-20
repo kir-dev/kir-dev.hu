@@ -23,10 +23,15 @@ const dirname = path.dirname(filename)
 
 const useS3 = Boolean(
   process.env.S3_BUCKET &&
-    process.env.S3_ENDPOINT &&
-    process.env.S3_ACCESS_KEY_ID &&
-    process.env.S3_SECRET_ACCESS_KEY,
+  process.env.S3_ENDPOINT &&
+  process.env.S3_ACCESS_KEY_ID &&
+  process.env.S3_SECRET_ACCESS_KEY,
 )
+
+const payloadSecret = process.env.PAYLOAD_SECRET
+if (!payloadSecret && process.env.NODE_ENV === 'production') {
+  throw new Error('PAYLOAD_SECRET must be set in production')
+}
 
 export default buildConfig({
   i18n: {
@@ -65,7 +70,7 @@ export default buildConfig({
     disable: true,
     disablePlaygroundInProduction: true,
   },
-  secret: process.env.PAYLOAD_SECRET || '',
+  secret: payloadSecret || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },

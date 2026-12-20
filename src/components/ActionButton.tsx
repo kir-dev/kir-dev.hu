@@ -5,6 +5,7 @@ import { cn } from '~/lib/cn'
 
 interface Props {
   href: string
+  locale?: 'hu' | 'en'
   newTab?: boolean
   className?: string
   icon?: React.ReactNode
@@ -13,6 +14,7 @@ interface Props {
 const ActionButton: FC<PropsWithChildren<Props>> = ({
   children,
   href,
+  locale,
   newTab,
   className,
   icon,
@@ -51,7 +53,7 @@ const ActionButton: FC<PropsWithChildren<Props>> = ({
   }
 
   return (
-    <Link href={href} target={newTab ? '_blank' : undefined}>
+    <Link href={href} locale={locale} target={newTab ? '_blank' : undefined}>
       {inner}
     </Link>
   )

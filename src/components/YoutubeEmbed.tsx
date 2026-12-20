@@ -3,9 +3,19 @@ import React from 'react'
 function getYoutubeEmbedUrl(rawUrl: string): string | null {
   try {
     const parsed = new URL(rawUrl)
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null
+    const host = parsed.hostname.toLowerCase()
+    const isShortHost = host === 'youtu.be' || host === 'www.youtu.be'
+    const isYoutubeHost =
+      host === 'youtube.com' ||
+      host.endsWith('.youtube.com') ||
+      host === 'youtube-nocookie.com' ||
+      host.endsWith('.youtube-nocookie.com')
+    if (!isShortHost && !isYoutubeHost) return null
+
     let videoId: string | null = null
-    if (parsed.hostname.includes('youtu.be')) {
-      videoId = parsed.pathname.slice(1)
+    if (isShortHost) {
+      videoId = parsed.pathname.slice(1).split('/')[0] ?? null
     } else if (parsed.pathname.startsWith('/embed/')) {
       videoId = parsed.pathname.split('/')[2] ?? null
     } else if (parsed.pathname.startsWith('/shorts/')) {
@@ -13,7 +23,7 @@ function getYoutubeEmbedUrl(rawUrl: string): string | null {
     } else {
       videoId = parsed.searchParams.get('v')
     }
-    if (!videoId) return null
+    if (!videoId || !/^[A-Za-z0-9_-]+$/.test(videoId)) return null
     return `https://www.youtube-nocookie.com/embed/${videoId}`
   } catch {
     return null
